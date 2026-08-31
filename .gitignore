@@ -1,0 +1,34 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment and Secret files
+.env
+.env.*
+adc.json
+client_secret.json
+*.pem
+*.key
+
+# Database and Session files
+*.db
+*.sqlite
+tasks.db
+.adk/
+
+# Logs and temporary files
+*.log
+scratch/
+
+# IDE and OS metadata
+.DS_Store
+.vscode/
+.idea/
+*.swp

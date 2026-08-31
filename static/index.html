@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal AI OS — Web Operations Center</title>
+  <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <span class="brand-icon">⚡</span>
+      <span class="brand-title">Personal AI OS Operations Center</span>
+    </div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="overview-tab">Overview</button>
+      <button class="tab-btn" data-tab="runs-tab">Agent Runs</button>
+      <button class="tab-btn" data-tab="tasks-tab">Tasks & Approvals</button>
+      <button class="tab-btn" data-tab="prefs-tab">Preferences & Memory</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TAB 1: OVERVIEW -->
+    <section id="overview-tab" class="tab-pane active">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Pending Tasks</span>
+          <span class="stat-value" id="stat-pending">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Completed Tasks</span>
+          <span class="stat-value" id="stat-completed" style="color:var(--accent-emerald)">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Urgent Focus</span>
+          <span class="stat-value" id="stat-urgent" style="color:var(--accent-rose)">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Pending Approvals</span>
+          <span class="stat-value" id="stat-approvals" style="color:var(--accent-amber)">0</span>
+        </div>
+      </div>
+
+      <div class="dashboard-columns">
+        <div class="card">
+          <div class="card-header">
+            <span>🤖 Active Specialist Sub-Agents</span>
+            <span class="status-badge badge-active">10 Active</span>
+          </div>
+          <div class="roster-grid" id="roster-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span>🗓️ Today's Schedule & Meetings</span>
+          </div>
+          <div id="schedule-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span>☀️ Latest Executive Morning Briefing</span>
+        </div>
+        <div id="briefing-preview" style="line-height:1.6;font-size:0.95rem;color:var(--text-secondary)"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: AGENT RUNS -->
+    <section id="runs-tab" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <span>🤖 Recent Agent Execution Runs</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Agent</th>
+              <th>User Query</th>
+              <th>Status</th>
+              <th>Duration</th>
+              <th>Tools Invoked</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="runs-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: TASKS & APPROVALS -->
+    <section id="tasks-tab" class="tab-pane">
+      <div class="dashboard-columns">
+        <div class="card">
+          <div class="card-header">
+            <span>📋 Tasks Management</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Due Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="tasks-table-body"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span>🛡️ Pending Human Approvals</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Action</th>
+                <th>Payload</th>
+                <th>Status</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody id="approvals-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PREFERENCES & MEMORY -->
+    <section id="prefs-tab" class="tab-pane">
+      <div class="card" style="margin-bottom:1.5rem">
+        <div class="card-header">
+          <span>📰 Monitored Research & News Topics</span>
+        </div>
+        <div id="pref-topics" style="padding:0.5rem 0"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span>📈 Monitored Stock & Crypto Watchlist</span>
+        </div>
+        <div id="pref-watchlists" style="padding:0.5rem 0"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Execution Tree Modal -->
+  <div class="modal-overlay" id="run-modal">
+    <div class="modal-content">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <h3 id="modal-agent" style="color:var(--accent-blue)">Agent Execution Tree</h3>
+        <button class="btn btn-view" onclick="closeRunModal()">Close</button>
+      </div>
+      <p id="modal-query" style="color:var(--text-secondary);margin-bottom:1.5rem;font-size:0.9rem"></p>
+      <div id="modal-tree"></div>
+    </div>
+  </div>
+
+  <script src="/static/dashboard.js"></script>
+</body>
+</html>
