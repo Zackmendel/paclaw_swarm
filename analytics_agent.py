@@ -32,7 +32,7 @@ Always base your business calculations on exact tool outputs rather than approxi
 
 analytics_agent = Agent(
     name="analytics_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     description="Analyzes business datasets, CSV files, sales performance, revenue metrics, and generates executive reports.",
     instruction=ANALYTICS_AGENT_INSTRUCTION,
     tools=[

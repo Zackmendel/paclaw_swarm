@@ -11,7 +11,7 @@ class TestPhase1Orchestrator(unittest.TestCase):
 
     def test_orchestrator_initialization(self):
         self.assertEqual(agent.name, "orchestrator")
-        self.assertEqual(agent.model, "gemini-2.5-flash")
+        self.assertEqual(agent.model, "gemini-3.5-flash")
 
     def test_sub_agents_registered(self):
         sub_agent_names = [sub.name for sub in agent.sub_agents]

@@ -8,7 +8,7 @@ class TestPhase0Bootstrap(unittest.TestCase):
 
     def test_agent_initialization(self):
         self.assertIn(agent.name, ["orchestrator", "personal_assistant"])
-        self.assertEqual(agent.model, "gemini-2.5-flash")
+        self.assertEqual(agent.model, "gemini-3.5-flash")
 
 
 if __name__ == "__main__":

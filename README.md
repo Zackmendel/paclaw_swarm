@@ -1,4 +1,4 @@
-# Personal AI Operating System (`pa_agent`)
+# PAclaw Swarm (`pa_agent`)
 
 > **Google ADK Multi-Agent Assistant Architecture**  
 > An autonomous, multi-specialist AI assistant built on the Google Agent Development Kit (ADK), providing proactive scheduling, task management, business analytics, travel planning, Google Workspace integration, financial tracking, market research, content creation, and an interactive Operations Dashboard with Telegram bot connectivity.
@@ -24,7 +24,7 @@
 
 ## Overview
 
-`pa_agent` is designed as a Production Personal AI Operating System. A root Orchestrator agent delegates requests dynamically to 10 specialist sub-agents, persisting state to PostgreSQL / Supabase (with fallback to SQLite) and surfacing approval requests for high-stakes actions.
+`PAclaw Swarm` is designed as a Production Autonomous Multi-Agent Assistant. A root Orchestrator agent delegates requests dynamically to 10 specialist sub-agents, persisting state to PostgreSQL / Supabase (with fallback to SQLite) and surfacing approval requests for high-stakes actions.
 
 ---
 
@@ -32,17 +32,17 @@
 
 | Specialist Agent | Module | Primary Capability |
 | :--- | :--- | :--- |
-| **Orchestrator Agent** | [`agent.py`](file:///home/zackmendel/projects/google_adk/002_adk_hackathon/pa_agent/agent.py) | Root intent classification & delegation router |
-| **Tasks & Projects Agent** | [`todo_agent.py`](file:///home/zackmendel/projects/google_adk/002_adk_hackathon/pa_agent/todo_agent.py) | Task creation, status updates, project grouping |
-| **Google Workspace Agent** | [`workspace_agent.py`](file:///home/zackmendel/projects/google_adk/002_adk_hackathon/pa_agent/workspace_agent.py) | Google Calendar, Gmail search/read, Drive, Contacts |
-| **Finance Agent** | [`finance_agent.py`](file:///home/zackmendel/projects/google_adk/002_adk_hackathon/pa_agent/finance_agent.py) | Income/expense logging, balance summaries, category breakdowns |
-| **Market Intelligence Agent** | [`market_agent.py`](file:///home/zackmendel/projects/google_adk/002_adk_hackathon/pa_agent/market_agent.py) | Yahoo Finance market metrics, stock/crypto analysis, watchlists |
-| **Deep Research Agent** | [`research_agent.py`](file:///home/zackmendel/projects/google_adk/002_adk_hackathon/pa_agent/research_agent.py) | Web search, webpage content extraction, research reports |
-| **News Digest Agent** | [`news_agent.py`](file:///home/zackmendel/projects/google_adk/002_adk_hackathon/pa_agent/news_agent.py) | Topic preference tracking, automated news synthesis |
-| **Content Creation Agent** | [`content_agent.py`](file:///home/zackmendel/projects/google_adk/002_adk_hackathon/pa_agent/content_agent.py) | LinkedIn posts, X threads, Medium articles, fact-checking |
-| **Business Analytics Agent** | [`analytics_agent.py`](file:///home/zackmendel/projects/google_adk/002_adk_hackathon/pa_agent/analytics_agent.py) | CSV dataset loading, metric aggregation, business reporting |
-| **Travel Planning Agent** | [`travel_agent.py`](file:///home/zackmendel/projects/google_adk/002_adk_hackathon/pa_agent/travel_agent.py) | Multi-day itineraries, flight/hotel research, calendar sync |
-| **Scheduler Agent** | [`scheduler_agent.py`](file:///home/zackmendel/projects/google_adk/002_adk_hackathon/pa_agent/scheduler_agent.py) | Background proactive loop, reminders, morning briefings |
+| **Orchestrator Agent** | `agent.py` | Root intent classification & delegation router |
+| **Tasks & Projects Agent** | `todo_agent.py` | Task creation, status updates, project grouping |
+| **Google Workspace Agent** | `workspace_agent.py` | Google Calendar, Gmail search/read, Drive, Contacts |
+| **Finance Agent** | `finance_agent.py` | Income/expense logging, balance summaries, category breakdowns |
+| **Market Intelligence Agent** | `market_agent.py` | Yahoo Finance market metrics, stock/crypto analysis, watchlists |
+| **Deep Research Agent** | `research_agent.py` | Web search, webpage content extraction, research reports |
+| **News Digest Agent** | `news_agent.py` | Topic preference tracking, automated news synthesis |
+| **Content Creation Agent** | `content_agent.py` | LinkedIn posts, X threads, Medium articles, fact-checking |
+| **Business Analytics Agent** | `analytics_agent.py` | CSV dataset loading, metric aggregation, business reporting |
+| **Travel Planning Agent** | `travel_agent.py` | Multi-day itineraries, flight/hotel research, calendar sync |
+| **Scheduler Agent** | `scheduler_agent.py` | Background proactive loop, reminders, morning briefings |
 
 ---
 
@@ -50,21 +50,21 @@
 
 ### Python & Virtual Environment
 
-Ensure Python 3.11+ is installed. Activate the project virtual environment:
+Ensure Python 3.11+ is installed. Activate your virtual environment:
 
 ```bash
-cd /home/zackmendel/projects/google_adk/002_adk_hackathon
+cd paclaw_swarm
 source .venv/bin/activate
 ```
 
-### Environment Variables (`pa_agent/.env`)
+### Environment Variables (`.env`)
 
-Copy or configure the following variables in `pa_agent/.env`:
+Configure your environment variables in `.env`:
 
 ```env
 # Vertex AI / Gemini Configuration
 GOOGLE_GENAI_USE_VERTEXAI=1
-GOOGLE_CLOUD_PROJECT=adk-workspace-agent
+GOOGLE_CLOUD_PROJECT=your_gcp_project_id
 GOOGLE_CLOUD_LOCATION=us-central1
 
 # Database Configuration (PostgreSQL / Supabase with SQLite fallback)
@@ -87,7 +87,7 @@ The test suite consists of **101 unit and integration tests** across **16 test m
 To run the entire test suite in standard verbose mode:
 
 ```bash
-cd /home/zackmendel/projects/google_adk/002_adk_hackathon
+cd paclaw_swarm
 PYTHONPATH=. DATABASE_URL="" SQLITE_DB_PATH=":memory:" TELEGRAM_BOT_TOKEN="" python3 -m unittest discover -s pa_agent/tests -v
 ```
 
@@ -102,8 +102,7 @@ PYTHONPATH=. DATABASE_URL="" SQLITE_DB_PATH=":memory:" TELEGRAM_BOT_TOKEN="" pyt
 You can run test modules individually by phase target:
 
 ```bash
-cd /home/zackmendel/projects/google_adk/002_adk_hackathon
-ENV_FLAGS='PYTHONPATH=. DATABASE_URL="" SQLITE_DB_PATH=":memory:" TELEGRAM_BOT_TOKEN=""'
+cd paclaw_swarm
 
 # Phase 0: Bootstrap & Core Imports
 PYTHONPATH=. DATABASE_URL="" SQLITE_DB_PATH=":memory:" python3 -m unittest pa_agent/tests/test_phase0_bootstrap.py -v
@@ -187,7 +186,7 @@ PYTHONPATH=. DATABASE_URL="" SQLITE_DB_PATH=":memory:" python3 -m unittest pa_ag
 Starts the FastAPI Activity Dashboard on port `8000`:
 
 ```bash
-cd /home/zackmendel/projects/google_adk/002_adk_hackathon
+cd paclaw_swarm
 uvicorn pa_agent.dashboard_app:app --host 0.0.0.0 --port 8000
 ```
 Open **[http://localhost:8000](http://localhost:8000)** in your browser.
@@ -197,7 +196,7 @@ Open **[http://localhost:8000](http://localhost:8000)** in your browser.
 Starts the Google ADK Agent Developer Web UI on port `8001`:
 
 ```bash
-cd /home/zackmendel/projects/google_adk/002_adk_hackathon/pa_agent
+cd paclaw_swarm
 adk web --port 8001
 ```
 Open **[http://localhost:8001](http://localhost:8001)** in your browser.
@@ -206,13 +205,13 @@ Open **[http://localhost:8001](http://localhost:8001)** in your browser.
 
 ## Google Cloud Run Deployment
 
-Deploy the `pa_agent` container payload to GCP Cloud Run:
+Deploy the container payload to GCP Cloud Run:
 
 ```bash
-cd /home/zackmendel/projects/google_adk/002_adk_hackathon
+cd paclaw_swarm
 gcloud run deploy pa-agent \
   --source . \
-  --project adk-workspace-agent \
+  --project your_gcp_project_id \
   --region us-central1 \
   --allow-unauthenticated \
   --quiet
@@ -225,7 +224,7 @@ gcloud run deploy pa-agent \
 To bind Telegram to your Cloud Run deployment:
 
 ```bash
-curl -X POST https://pa-agent-135768620713.us-central1.run.app/api/telegram-webhook/setup
+curl -X POST https://your-cloud-run-service-url.run.app/api/telegram-webhook/setup
 ```
 
 Send any query directly to your Telegram bot (e.g. `"What are my tasks?"`, `"Write a LinkedIn post about AI"`, `"Summarize my emails"`), and the bot will reply with rich, formatted HTML responses!

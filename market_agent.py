@@ -31,7 +31,7 @@ Always provide clear, data-driven answers computed directly from tool data rathe
 
 market_agent = Agent(
     name="market_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     description="Analyzes stocks, equities, cryptocurrencies, comparative performance, and watchlists.",
     instruction=MARKET_AGENT_INSTRUCTION,
     tools=[

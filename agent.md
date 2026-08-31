@@ -8,7 +8,7 @@ This file guides the autonomous implementation of the **Personal AI OS** using G
 
 1. **Build Location & Local Execution**:
    - Work within the `pa_agent` directory as the workspace for all codebase files.
-   - Use the virtual environment located in `/home/zackmendel/projects/google_adk/002_adk_hackathon/.venv` (or `personal_assistant` virtual environment).
+   - Use the project virtual environment located in `.venv`.
    - Store all test files inside a dedicated `tests/` directory within `pa_agent` (`pa_agent/tests/`) to prevent clutter.
    - Maintain compatibility so that running `adk web` from within the `pa_agent` folder loads and executes the agent correctly.
 
@@ -17,7 +17,7 @@ This file guides the autonomous implementation of the **Personal AI OS** using G
 
 3. **Phase-by-Phase Execution & Human Verification**:
    - Implement Phase 0 through Phase 15 strictly sequentially.
-   - Uncheck Phase boxes in [`Personal_AI_OS_PRD_and_Build_Plan.md`](file:///home/zackmendel/projects/google_adk/002_adk_hackathon/pa_agent/Personal_AI_OS_PRD_and_Build_Plan.md) prior to starting.
+   - Uncheck Phase boxes in `Personal_AI_OS_PRD_and_Build_Plan.md` prior to starting.
    - **STRICT Mandatory Human Verification Gate**: Stop after completing each phase, update the phase status in the PRD, run tests/verifications, present evidence, and **WAIT for explicit human approval before checking phase boxes or proceeding to the next phase**. Never auto-advance or mark a phase as complete without the user's explicit confirmation.
 
 4. **Environment & Configuration**:

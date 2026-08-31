@@ -34,7 +34,7 @@ Always format responses clearly using the user's currency symbol (e.g. â‚¦, $, â
 
 finance_agent = Agent(
     name="finance_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     description="Manages personal finance, logs expenses and income, and generates spending summaries and category breakdowns.",
     instruction=FINANCE_AGENT_INSTRUCTION,
     tools=[

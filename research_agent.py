@@ -26,7 +26,7 @@ Workflow for Research Requests (e.g. "Research the latest developments in AI age
 
 research_agent = Agent(
     name="research_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     description="Conducts in-depth research, searches web articles, analyzes sources, and compiles structured reports with citations.",
     instruction=RESEARCH_AGENT_INSTRUCTION,
     tools=[

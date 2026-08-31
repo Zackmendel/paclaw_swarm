@@ -23,7 +23,7 @@ Deliver succinct, executive-ready news summaries formatted cleanly with hyperlin
 
 news_agent = Agent(
     name="news_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     description="Monitors topic preferences, searches latest news headlines, and generates daily intelligence digests.",
     instruction=NEWS_AGENT_INSTRUCTION,
     tools=[

@@ -26,7 +26,7 @@ Ensure all budgets are explicitly broken down across flights, lodging, food, and
 
 travel_agent = Agent(
     name="travel_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     description="Researches travel destinations, flights, and hotels, creates detailed itineraries, manages travel budgets, and syncs to calendar.",
     instruction=TRAVEL_AGENT_INSTRUCTION,
     tools=[

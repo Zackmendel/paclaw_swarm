@@ -13,7 +13,7 @@ from pa_agent.task_tools import (
 
 todo_agent = Agent(
     name="todo_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     description="Manages tasks, to-dos, priorities, due dates, recurring tasks, and task lists.",
     instruction="""You are a persistent task management specialist.
 You help users manage tasks and to-do items using your available database tools.

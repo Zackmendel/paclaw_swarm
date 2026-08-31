@@ -40,7 +40,7 @@ If a tool indicates that Google Workspace is unauthorized, inform the user to ru
 
 workspace_agent = Agent(
     name="workspace_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     description="Manages Google Calendar events, Gmail emails and triage, Google Drive file searches, and Google Contacts.",
     instruction=WORKSPACE_AGENT_INSTRUCTION,
     tools=[

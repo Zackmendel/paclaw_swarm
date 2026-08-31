@@ -6,7 +6,7 @@ from pa_agent.scheduler import cancel_reminder, get_current_time, list_reminders
 
 scheduler_agent = Agent(
     name="scheduler_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     description="Manages reminders, scheduled events, time calculations, and proactive time-based notifications.",
     instruction="""You are a scheduling and reminder specialist for Personal AI OS.
 You help users manage time-based events using your available tools.

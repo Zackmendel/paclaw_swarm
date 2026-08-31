@@ -27,7 +27,7 @@ Do not attempt to auto-publish without user approval.
 
 content_agent = Agent(
     name="content_agent",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     description="Creates platform-optimized posts for LinkedIn, X (Twitter), Medium, validates facts, edits copy, and manages drafts.",
     instruction=CONTENT_AGENT_INSTRUCTION,
     tools=[

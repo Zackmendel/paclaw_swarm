@@ -45,7 +45,7 @@ Your primary role is to act as the central intelligence router for user queries:
 
 agent = Agent(
     name="orchestrator",
-    model="gemini-2.5-flash",
+    model="gemini-3.5-flash",
     description="Main Personal AI OS Orchestrator Agent.",
     instruction=ORCHESTRATOR_INSTRUCTION,
     sub_agents=[
